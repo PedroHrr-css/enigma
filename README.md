@@ -38,3 +38,17 @@ Configure no provedor:
 - `FINAL_KEY`
 
 O projeto inclui `render.yaml` para publicação como Web Service no Render. Não publique apenas `dist/` em hospedagem estática, pois a validação depende do servidor Node.
+
+## Vercel
+
+O projeto também inclui Vercel Functions em `api/` e a configuração `vercel.json`.
+
+No painel da Vercel, abra **Project Settings → Environment Variables** e configure para Production e Preview:
+
+- `SESSION_SECRET`
+- `LEVEL_1_ANSWER`
+- `LEVEL_2_ANSWER`
+- `LEVEL_3_ANSWER`
+- `FINAL_KEY`
+
+Depois de salvar as variáveis, faça um novo deploy. Sem esses valores, a API retorna `server_not_configured` e a interface mostra erro de conexão.
