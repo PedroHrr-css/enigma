@@ -1,0 +1,18 @@
+{
+  "name": "enigma-primeira-fase",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build && node --env-file-if-exists=.env server.js",
+    "build": "vite build",
+    "preview": "npm run build && node --env-file-if-exists=.env server.js",
+    "start": "node --env-file-if-exists=.env server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "vite": "8.1.5"
+  }
+}

@@ -1,0 +1,262 @@
+@import url("./landing.css");
+@import url("./level-3.css");
+@import url("./level-2.css");
+@import url("./final.css");
+
+:root {
+  --ink: #171717;
+  --paper: #fdfdfc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: clamp(9px, 1.3vw, 16px);
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "Patrick Hand", "Comic Sans MS", cursive;
+  overflow: hidden;
+}
+
+.page-shell {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - clamp(18px, 2.6vw, 32px));
+  min-height: 420px;
+  border: 3px solid var(--ink);
+  border-radius: 28px 24px 30px 25px;
+  background: var(--paper);
+}
+
+.address-bar {
+  position: absolute;
+  z-index: 2;
+  top: 4px;
+  left: 8px;
+  right: 12px;
+  height: 30px;
+  padding: 0 16px;
+  border: 2px solid var(--ink);
+  border-radius: 11px 9px 8px 10px;
+  font-size: clamp(20px, 2.1vw, 28px);
+  line-height: 25px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.puzzle {
+  position: absolute;
+  inset: 0;
+}
+
+.clue {
+  position: absolute;
+  top: 36.5%;
+  left: 50%;
+  transform: translateX(-50%) rotate(-0.6deg);
+  font-size: clamp(38px, 4.6vw, 58px);
+  line-height: 0.9;
+  letter-spacing: 0.015em;
+  user-select: none;
+}
+
+.clue > div:last-child {
+  margin-top: 12px;
+}
+
+.circled {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25em;
+  height: 1.25em;
+  margin-left: -0.05em;
+}
+
+.circled::before,
+.circled::after {
+  content: "";
+  position: absolute;
+  inset: -0.03em -0.02em 0.01em;
+  border: 2.5px solid var(--ink);
+  border-radius: 51% 46% 54% 48%;
+  transform: rotate(-8deg);
+}
+
+.circled::after {
+  inset: 0 -0.05em -0.04em 0.03em;
+  border-width: 1px;
+  opacity: 0.75;
+  transform: rotate(7deg);
+}
+
+.answer-form {
+  position: absolute;
+  top: 78%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -50%);
+}
+
+.answer-form label {
+  margin-bottom: 3px;
+  font-size: clamp(22px, 2.25vw, 29px);
+  line-height: 1;
+}
+
+.answer-form input {
+  width: clamp(92px, 12vw, 132px);
+  height: 31px;
+  padding: 1px 8px;
+  border: 2.5px solid var(--ink);
+  border-radius: 6px 5px 7px 5px;
+  outline: none;
+  color: var(--ink);
+  background: transparent;
+  font: 20px/1 "Patrick Hand", "Comic Sans MS", cursive;
+  text-align: center;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.answer-form input:focus {
+  transform: rotate(-0.5deg);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.answer-form input.is-wrong {
+  animation: shake 260ms ease-in-out;
+}
+
+.feedback {
+  position: absolute;
+  top: 100%;
+  width: 190px;
+  margin: 5px 0 0;
+  font-size: 18px;
+  text-align: center;
+}
+
+.signature {
+  position: absolute;
+  right: 17px;
+  bottom: 8px;
+  font-size: clamp(21px, 2.25vw, 29px);
+  line-height: 1;
+  transform: rotate(-1deg);
+  user-select: none;
+}
+
+.morse-beacon {
+  position: absolute;
+  left: 18px;
+  bottom: 11px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 18px;
+  transform: rotate(0.5deg);
+}
+
+.morse-dot,
+.morse-dash {
+  display: block;
+  background: var(--ink);
+  opacity: 0.14;
+  transition: opacity 45ms linear, transform 45ms linear;
+}
+
+.morse-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50% 46% 52% 48%;
+}
+
+.morse-dash {
+  width: 25px;
+  height: 5px;
+  border-radius: 48% 42% 53% 45%;
+}
+
+.morse-dot.is-lit,
+.morse-dash.is-lit {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px) rotate(-1deg); }
+  75% { transform: translateX(5px) rotate(1deg); }
+}
+
+@media (max-width: 560px) {
+  body {
+    padding: 7px;
+  }
+
+  .page-shell {
+    height: calc(100vh - 14px);
+    min-height: 390px;
+    border-width: 2px;
+    border-radius: 20px 18px 22px 19px;
+  }
+
+  .address-bar {
+    right: 8px;
+    height: 27px;
+    padding-inline: 10px;
+    line-height: 23px;
+  }
+
+  .clue {
+    top: 37%;
+    font-size: 39px;
+  }
+
+  .answer-form {
+    top: 76%;
+  }
+
+  .signature {
+    right: 13px;
+    bottom: 9px;
+  }
+
+  .morse-beacon {
+    left: 13px;
+    bottom: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+  }
+}

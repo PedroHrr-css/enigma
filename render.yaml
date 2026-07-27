@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: enigma-primeira-fase
+    runtime: node
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: LEVEL_1_ANSWER
+        sync: false
+      - key: LEVEL_2_ANSWER
+        sync: false
+      - key: LEVEL_3_ANSWER
+        sync: false
+      - key: FINAL_KEY
+        sync: false

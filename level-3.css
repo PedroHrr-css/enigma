@@ -1,0 +1,161 @@
+.level-three .address-bar {
+  font-size: clamp(20px, 2.1vw, 28px);
+}
+
+.card-sequence {
+  position: absolute;
+  top: 37%;
+  left: 50%;
+  display: flex;
+  gap: clamp(14px, 2vw, 24px);
+  transform: translateX(-50%);
+}
+
+.playing-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(75px, 9vw, 96px);
+  height: clamp(98px, 12vw, 120px);
+  border: 2.5px solid var(--ink);
+  border-radius: 19px 17px 20px 18px;
+  color: var(--ink);
+  background: var(--paper);
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1;
+  transform: rotate(-0.5deg);
+}
+
+.playing-card:nth-child(2) {
+  transform: rotate(0.6deg);
+}
+
+.playing-card:nth-child(3) {
+  transform: rotate(-0.2deg);
+}
+
+.playing-card:nth-child(4) {
+  transform: rotate(0.7deg);
+}
+
+.playing-card:nth-child(5) {
+  transform: rotate(-0.8deg);
+}
+
+.points-form {
+  position: absolute;
+  left: 50%;
+  bottom: 8.3%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateX(-50%);
+}
+
+.points-form label {
+  margin-bottom: 7px;
+  font-size: clamp(24px, 2.6vw, 32px);
+  line-height: 1;
+}
+
+.points-form input {
+  width: clamp(104px, 12vw, 124px);
+  height: 30px;
+  padding: 1px 8px;
+  border: 2.5px solid var(--ink);
+  border-radius: 5px 4px 6px 4px;
+  outline: none;
+  color: var(--ink);
+  background: transparent;
+  font: 20px/1 "Patrick Hand", "Comic Sans MS", cursive;
+  text-align: center;
+}
+
+.points-form input:focus {
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.points-form input.is-wrong {
+  animation: shake 260ms ease-in-out;
+}
+
+.points-form .feedback {
+  top: 100%;
+}
+
+.progress-mark {
+  position: absolute;
+  left: 6.5%;
+  bottom: 5.8%;
+  font-size: clamp(24px, 2.7vw, 32px);
+  transform: rotate(-0.8deg);
+}
+
+.target {
+  position: absolute;
+  right: 5.2%;
+  bottom: 5.3%;
+  width: clamp(112px, 14vw, 145px);
+  aspect-ratio: 1;
+  border: 2.5px solid var(--ink);
+  border-radius: 49% 52% 47% 53%;
+  transform: rotate(4deg);
+}
+
+.target-ring,
+.target-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 2px solid var(--ink);
+  border-radius: 50% 47% 52% 48%;
+  transform: translate(-50%, -50%);
+}
+
+.ring-one {
+  width: 86%;
+  height: 90%;
+  transform: translate(-50%, -50%) rotate(-7deg);
+}
+
+.ring-two {
+  width: 69%;
+  height: 72%;
+  transform: translate(-50%, -50%) rotate(5deg);
+}
+
+.ring-red {
+  width: 41%;
+  height: 43%;
+  border-color: #ef3038;
+}
+
+.target-center {
+  width: 21%;
+  height: 21%;
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+@media (max-width: 650px) {
+  .card-sequence {
+    top: 34%;
+    gap: 8px;
+  }
+
+  .playing-card {
+    width: clamp(52px, 14vw, 70px);
+    height: clamp(72px, 19vw, 94px);
+    border-radius: 13px 12px 14px 12px;
+  }
+
+  .target {
+    right: 4%;
+    bottom: 6%;
+    width: 94px;
+  }
+
+  .progress-mark {
+    left: 5%;
+  }
+}

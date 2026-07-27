@@ -1,0 +1,145 @@
+.level-two .address-bar {
+  font-size: clamp(19px, 2vw, 27px);
+}
+
+.calendar-image {
+  position: absolute;
+  top: 10%;
+  left: 3.8%;
+  width: 104px;
+  height: 83%;
+  margin: 0;
+  overflow: hidden;
+}
+
+.calendar-image img {
+  position: absolute;
+  top: -54px;
+  left: -866px;
+  width: 1604px;
+  max-width: none;
+  height: 502px;
+}
+
+.triangle {
+  position: absolute;
+  top: 27%;
+  left: 51.7%;
+  width: 205px;
+  height: 205px;
+  transform: translateX(-50%) scale(1.1);
+}
+
+.edge {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--ink);
+  transform-origin: left center;
+}
+
+.edge-left {
+  top: 19px;
+  left: 100px;
+  width: 183px;
+  transform: rotate(120deg);
+}
+
+.edge-right {
+  top: 19px;
+  left: 103px;
+  width: 183px;
+  transform: rotate(60deg);
+}
+
+.edge-bottom {
+  left: 13px;
+  bottom: 26px;
+  width: 180px;
+}
+
+.vertex {
+  position: absolute;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border: 2.5px solid var(--ink);
+  border-radius: 51% 47% 53% 48%;
+  background: transparent;
+}
+
+.vertex-top { top: 0; left: 85px; }
+.vertex-left { left: -4px; bottom: 10px; }
+.vertex-right { right: -4px; bottom: 10px; }
+
+.reference-form {
+  position: absolute;
+  left: 51.7%;
+  bottom: 8.5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateX(-50%) scale(1.1);
+}
+
+.reference-form label {
+  margin-bottom: 3px;
+  font-size: 20px;
+}
+
+.reference-form input {
+  width: 95px;
+  height: 25px;
+  padding: 1px 7px;
+  border: 2.5px solid var(--ink);
+  border-radius: 5px 4px 6px 4px;
+  outline: none;
+  color: var(--ink);
+  background: transparent;
+  font: 18px/1 "Patrick Hand", "Comic Sans MS", cursive;
+  text-align: center;
+}
+
+.reference-form input:focus { box-shadow: 3px 3px 0 var(--ink); }
+.reference-form input.is-wrong { animation: shake 260ms ease-in-out; }
+.reference-form .feedback { top: 100%; }
+
+.level-two-footnote {
+  position: absolute;
+  right: 12px;
+  bottom: 7px;
+  color: var(--ink);
+  font-size: 12px;
+  opacity: 0.4;
+}
+
+.level-two-footnote small {
+  display: block;
+  margin-top: 2px;
+  text-align: center;
+  font-size: 8px;
+}
+
+@media (min-width: 1000px) and (min-height: 620px) {
+  .triangle { transform: translateX(-50%) scale(1.28); }
+  .reference-form { transform: translateX(-50%) scale(1.22); }
+  .level-two-footnote { font-size: 14px; }
+}
+
+@media (min-width: 1450px) and (min-height: 800px) {
+  .triangle { transform: translateX(-50%) scale(1.5); }
+  .reference-form { transform: translateX(-50%) scale(1.4); }
+}
+
+@media (max-width: 650px) {
+  .calendar-image {
+    left: 2.5%;
+    transform: scale(0.82);
+    transform-origin: top left;
+  }
+  .triangle { left: 61%; transform: translateX(-50%) scale(0.86); }
+  .reference-form { left: 61%; transform: translateX(-50%); }
+  .level-two-footnote { font-size: 8px; }
+}
