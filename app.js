@@ -25,6 +25,14 @@ function setScreen(markup) {
 function renderLanding() {
   setScreen(`
     <main class="landing-shell" aria-labelledby="landing-title">
+      <div class="difficulty" aria-label="Dificuldade fácil: uma de três estrelas">
+        <span class="difficulty-stars" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.7 6.3.9-4.6 4.4 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.4 6.3-.9Z" /></svg>
+          <svg viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.7 6.3.9-4.6 4.4 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.4 6.3-.9Z" /></svg>
+          <svg viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.7 6.3.9-4.6 4.4 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.4 6.3-.9Z" /></svg>
+        </span>
+        <span class="difficulty-label">fácil</span>
+      </div>
       <button class="challenge-card" type="button" aria-label="Começar ou continuar o desafio">
         <h1 id="landing-title">PRIMEIRA FASE DO DESAFIO</h1>
         <p>PREMIAÇÃO PARA O PRIMEIRO<br />QUE CHEGAR AO FINAL</p>

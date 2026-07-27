@@ -8,6 +8,52 @@
   background: var(--paper);
 }
 
+.difficulty {
+  position: absolute;
+  top: 5.2%;
+  right: 5.2%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--ink);
+  transform: rotate(0.7deg);
+}
+
+.difficulty-stars {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.difficulty-stars svg {
+  width: clamp(21px, 2.6vw, 29px);
+  height: clamp(21px, 2.6vw, 29px);
+  overflow: visible;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+}
+
+.difficulty-stars svg:first-child {
+  fill: var(--ink);
+  transform: rotate(-5deg) scale(1.05);
+}
+
+.difficulty-stars svg:nth-child(2) {
+  transform: rotate(4deg);
+}
+
+.difficulty-stars svg:nth-child(3) {
+  transform: rotate(-2deg);
+}
+
+.difficulty-label {
+  margin-top: 1px;
+  font-size: clamp(15px, 1.8vw, 20px);
+  line-height: 1;
+}
+
 .challenge-card {
   position: absolute;
   top: 51%;
@@ -92,6 +138,11 @@
     height: 47%;
     padding-inline: 14px;
     border-width: 3px;
+  }
+
+  .difficulty {
+    top: 4.5%;
+    right: 6%;
   }
 
   .challenge-card h1 {
